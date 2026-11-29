@@ -15,7 +15,7 @@
 
 <p align="center"><sub>CKA · Terraform Associate · MTCNA · English C1</sub></p>
 <!-- stats:start -->
-<p align="center"><sub>Joined GitHub this year · 0 contributions in the last 7 days</sub></p>
+<p align="center"><sub>Joined GitHub this year · 2 contributions in the last 7 days</sub></p>
 <!-- stats:end -->
 
 <p align="center"><img src="assets/metrics.svg" alt="live numbers from GitHub: public repositories, contributions, releases, CI status, certifications" width="100%"></p>
@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 28 November 2026:** Registry refused access to registry.acme.internal/billing:3.1
+**Incident of the day, 29 November 2026:** Crash loop: restarted 5 times
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The registry is private. Add imagePullSecrets to the pod or its ServiceAccount, and check the secret is in namespace shop.
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The reason is in the logs of the previous run: `kubectl logs api-7f9c6-m3k8j -c migrate --previous`
 
-<img src="assets/incident.svg" alt="kubectl why output: Registry refused access to registry.acme.internal/billing:3.1" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Crash loop: restarted 5 times" width="100%">
 <!-- incident:end -->
 
 <p align="center">
