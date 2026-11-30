@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 29 November 2026:** Crash loop: restarted 5 times
+**Incident of the day, 30 November 2026:** Killed by its liveness probe
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The reason is in the logs of the previous run: `kubectl logs api-7f9c6-m3k8j -c migrate --previous`
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The app starts but doesn't answer the probe in time. If startup is slow, add a startupProbe instead of a longer initialDelaySeconds.
 
-<img src="assets/incident.svg" alt="kubectl why output: Crash loop: restarted 5 times" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Killed by its liveness probe" width="100%">
 <!-- incident:end -->
 
 <p align="center">
