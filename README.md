@@ -15,7 +15,7 @@
 
 <p align="center"><sub>CKA · Terraform Associate · MTCNA · English C1</sub></p>
 <!-- stats:start -->
-<p align="center"><sub>Joined GitHub this year · 2 contributions in the last 7 days</sub></p>
+<p align="center"><sub>Joined GitHub this year · 4 contributions in the last 7 days</sub></p>
 <!-- stats:end -->
 
 <p align="center"><img src="assets/metrics.svg" alt="live numbers from GitHub: public repositories, contributions, releases, CI status, certifications" width="100%"></p>
@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 30 November 2026:** Killed by its liveness probe
+**Incident of the day, 1 December 2026:** Missing secret "api-db-credentials"
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The app starts but doesn't answer the probe in time. If startup is slow, add a startupProbe instead of a longer initialDelaySeconds.
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Create it in namespace shop, or fix the name it is referenced by: `kubectl get secret -n shop`.
 
-<img src="assets/incident.svg" alt="kubectl why output: Killed by its liveness probe" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Missing secret "api-db-credentials"" width="100%">
 <!-- incident:end -->
 
 <p align="center">
