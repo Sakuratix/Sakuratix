@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 1 December 2026:** Missing secret "api-db-credentials"
+**Incident of the day, 3 December 2026:** Can't be scheduled on any node
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Create it in namespace shop, or fix the name it is referenced by: `kubectl get secret -n shop`.
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Some nodes are tainted. Add a matching toleration or schedule elsewhere: `kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints`.
 
-<img src="assets/incident.svg" alt="kubectl why output: Missing secret "api-db-credentials"" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Can't be scheduled on any node" width="100%">
 <!-- incident:end -->
 
 <p align="center">
