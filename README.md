@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 4 December 2026:** Readiness probe failing: no traffic from Services
+**Incident of the day, 5 December 2026:** Crash loop: restarted 3 times
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Nothing listens on that port: the app listens on another port or only on 127.0.0.1 (it must bind 0.0.0.0).
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: If this happened on a rollout or scale-down, the app ignored SIGTERM for the whole grace period (10s) and was killed. Handle SIGTERM, and make sure PID 1 gets it: exec-form ENTRYPOINT, `exec` in shell wrappers, or tini.
 
-<img src="assets/incident.svg" alt="kubectl why output: Readiness probe failing: no traffic from Services" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Crash loop: restarted 3 times" width="100%">
 <!-- incident:end -->
 
 <p align="center">
