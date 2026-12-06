@@ -15,7 +15,7 @@
 
 <p align="center"><sub>CKA · Terraform Associate · MTCNA · English C1</sub></p>
 <!-- stats:start -->
-<p align="center"><sub>Joined GitHub this year · 6 contributions in the last 7 days</sub></p>
+<p align="center"><sub>Joined GitHub this year · 5 contributions in the last 7 days</sub></p>
 <!-- stats:end -->
 
 <p align="center"><img src="assets/metrics.svg" alt="live numbers from GitHub: public repositories, contributions, releases, CI status, certifications" width="100%"></p>
@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 5 December 2026:** Crash loop: restarted 3 times
+**Incident of the day, 6 December 2026:** Container never started: "gunicorn": executable file not found in $PATH
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: If this happened on a rollout or scale-down, the app ignored SIGTERM for the whole grace period (10s) and was killed. Handle SIGTERM, and make sure PID 1 gets it: exec-form ENTRYPOINT, `exec` in shell wrappers, or tini.
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The runtime couldn't exec the entrypoint, so there are no logs. Compare command/args in the pod spec with the image: `docker inspect --format '{{.Config.Entrypoint}} {{.Config.Cmd}}' ghcr.io/acme/worker:2.1.0`.
 
-<img src="assets/incident.svg" alt="kubectl why output: Crash loop: restarted 3 times" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Container never started: "gunicorn": executable file not found in $PATH" width="100%">
 <!-- incident:end -->
 
 <p align="center">
