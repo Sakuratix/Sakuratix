@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 9 December 2026:** Crash loop: restarted 12 times
+**Incident of the day, 10 December 2026:** Pod Security Admission rejects the pod spec
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The reason is in the logs of the previous run: `kubectl logs worker-5d8b7-q8vtl -c worker --previous`
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The message lists each violation. The usual fixes for the restricted level: runAsNonRoot: true, allowPrivilegeEscalation: false, capabilities.drop: [ALL], seccompProfile.type: RuntimeDefault.
 
-<img src="assets/incident.svg" alt="kubectl why output: Crash loop: restarted 12 times" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Pod Security Admission rejects the pod spec" width="100%">
 <!-- incident:end -->
 
 <p align="center">
