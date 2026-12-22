@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 21 December 2026:** OOMKilled: went over its memory limit (256Mi)
+**Incident of the day, 22 December 2026:** Can't be scheduled on any node
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Raise resources.limits.memory, or find what grows: heap size flags (-Xmx, GOMEMLIMIT, Node --max-old-space-size) must fit under the limit.
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Some nodes are tainted. Add a matching toleration or schedule elsewhere: `kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints`.
 
-<img src="assets/incident.svg" alt="kubectl why output: OOMKilled: went over its memory limit (256Mi)" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Can't be scheduled on any node" width="100%">
 <!-- incident:end -->
 
 <p align="center">
