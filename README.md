@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 22 December 2026:** Can't be scheduled on any node
+**Incident of the day, 23 December 2026:** Readiness probe failing: no traffic from Services
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Some nodes are tainted. Add a matching toleration or schedule elsewhere: `kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints`.
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: Nothing listens on that port: the app listens on another port or only on 127.0.0.1 (it must bind 0.0.0.0).
 
-<img src="assets/incident.svg" alt="kubectl why output: Can't be scheduled on any node" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Readiness probe failing: no traffic from Services" width="100%">
 <!-- incident:end -->
 
 <p align="center">
