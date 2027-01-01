@@ -107,11 +107,11 @@ Pick a failure. It opens an issue; press **Create** and within a minute a bot re
 ## Incident of the day
 
 <!-- incident:start -->
-**Incident of the day, 31 December 2026:** Evicted by the kubelet
+**Incident of the day, 1 January 2027:** Crash loop: restarted 12 times
 
-Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The node ran low on a resource (usually memory or ephemeral disk) and picked this pod to free it.
+Every day this section picks one of the failures that [kubectl-why](https://github.com/Sakuratix/kubectl-why) recognises, replays the recorded cluster state with today's clock and lets the tool explain it. Today's fix: The reason is in the logs of the previous run: `kubectl logs worker-5d8b7-q8vtl -c worker --previous`
 
-<img src="assets/incident.svg" alt="kubectl why output: Evicted by the kubelet" width="100%">
+<img src="assets/incident.svg" alt="kubectl why output: Crash loop: restarted 12 times" width="100%">
 <!-- incident:end -->
 
 <p align="center">
